@@ -1,0 +1,11 @@
+# keep secrets and local junk out of the public repo
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
+*.log

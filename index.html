@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b1f3b">
+<meta name="description" content="All my study apps in one place.">
+<title>My Apps</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <p class="kicker" id="greet">Hello</p>
+  <h1>My Apps</h1>
+  <p class="muted">Tap an app to open it. Inside an app, use ⋮ → Add to Home screen to install it.</p>
+</header>
+<main id="apps" class="grid" aria-live="polite"><p class="muted">Loading apps…</p></main>
+<footer class="muted"><span id="status"></span> · <a href="https://github.com/kaishalam799-spec">GitHub</a></footer>
+</body>
+</html>
