@@ -5,7 +5,7 @@
   const SELF = USER + ".github.io";
   const SKIP = new Set([SELF.toLowerCase(), USER.toLowerCase()]);
   const KEY = "hub.apps.v1";
-  const TITLES = { taiyari: "Taiyari", sabaq: "Sabaq", zabaan: "Zabaan" };
+  const TITLES = { taiyari: "Taiyari", sabaq: "Sabaq", zabaan: "Zabaan", "english-professor-30": "English Professor 30" };
   const box = document.getElementById("apps");
   const status = document.getElementById("status");
 
@@ -99,6 +99,6 @@
   window.addEventListener("appinstalled", () => { hubBtn.hidden = true; toast("Installed ✓"); });
   hubBtn.addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; hubBtn.hidden = true; });
   document.getElementById("hubShare").addEventListener("click", () =>
-    shareLink("My Apps", "Free study apps (Taiyari, Zabaan, Sabaq…). No sign-in needed, open and tap Install:", location.origin + "/"));
+    shareLink("My Apps", "Free study apps (English Professor, Taiyari, Zabaan, Sabaq…). No sign-in needed, open and tap Install:", location.origin + "/"));
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 })();
