@@ -5,7 +5,7 @@
   const SELF = USER + ".github.io";
   const SKIP = new Set([SELF.toLowerCase(), USER.toLowerCase()]);
   const KEY = "hub.apps.v1";
-  const TITLES = { taiyari: "Taiyari", sabaq: "Sabaq" };
+  const TITLES = { taiyari: "Taiyari", sabaq: "Sabaq", zabaan: "Zabaan" };
   const box = document.getElementById("apps");
   const status = document.getElementById("status");
 
@@ -17,9 +17,12 @@
     box.replaceChildren();
     if (!apps.length) { box.append(h("p", "muted", "No apps yet.")); return; }
     apps.forEach((a, i) => {
-      const card = h("a", "card");
-      card.href = "/" + encodeURIComponent(a.name) + "/";
+      const base = "/" + encodeURIComponent(a.name) + "/";
+      const title = a.title || pretty(a.name);
+      const card = h("div", "card");
       card.style.setProperty("--hue", (i * 67 + 250) % 360);
+      const open = h("a", "open");
+      open.href = base;
       const ic = h("div", "icon");
       const img = document.createElement("img");
       img.alt = ""; img.loading = "lazy"; img.src = "/" + encodeURIComponent(a.name) + "/icon-192.png";
@@ -27,9 +30,30 @@
       ic.append(img);
       const body = h("div", "body");
       body.append(h("h2", null, a.title || pretty(a.name)), h("p", null, a.description || ""));
-      card.append(ic, body, h("span", "go", "→"));
+      open.append(ic, body, h("span", "go", "→"));
+      const inst = h("a", "chip primary", "⬇ Install");
+      inst.href = base;                                   // upgraded to the app's install page if it has one
+      hasInstallPage(base).then((ok) => { if (ok) inst.href = base + "install.html"; });
+      const share = h("button", "chip", "Share");
+      share.type = "button";
+      share.addEventListener("click", () => {
+        hasInstallPage(base).then((ok) => shareLink(title, "Free app: " + title + ". No sign-in needed, open and tap Install:", new URL(base + (ok ? "install.html" : ""), location.href).href));
+      });
+      const chips = h("div", "chips"); chips.append(inst, share);
+      card.append(open, chips);
       box.append(card);
     });
+  }
+
+  const pages = {};
+  function hasInstallPage(base) {
+    return pages[base] || (pages[base] = fetch(base + "install.html", { method: "HEAD", cache: "no-cache" }).then((r) => r.ok).catch(() => false));
+  }
+  function toast(msg) { const t = h("div", "toast", msg); t.setAttribute("role", "status"); document.body.append(t); setTimeout(() => t.remove(), 3500); }
+  async function shareLink(title, text, url) {
+    try { if (navigator.share) { await navigator.share({ title, text, url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); toast("Link copied: " + url); }
+    catch (e) { prompt("Copy this link and send it to your friends:", url); }
   }
 
   function cached() { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : null; } catch (e) { return null; } }
@@ -58,5 +82,23 @@
   const hr = new Date().getHours();
   document.getElementById("greet").textContent = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
   load();
+
+  // ---------- install & share the hub itself ----------
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/.test(ua);
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (!standalone && /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|Line\/|Snapchat|; wv\)/.test(ua)) {
+    document.getElementById("inapp").hidden = false;
+    const a = document.getElementById("openChrome");
+    if (isAndroid) a.href = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+    else a.hidden = true;
+  }
+  let installEvt = null;
+  const hubBtn = document.getElementById("hubInstall");
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; hubBtn.hidden = false; document.getElementById("inapp").hidden = true; });
+  window.addEventListener("appinstalled", () => { hubBtn.hidden = true; toast("Installed ✓"); });
+  hubBtn.addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; hubBtn.hidden = true; });
+  document.getElementById("hubShare").addEventListener("click", () =>
+    shareLink("My Apps", "Free study apps (Taiyari, Zabaan, Sabaq…). No sign-in needed, open and tap Install:", location.origin + "/"));
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 })();

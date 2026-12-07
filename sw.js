@@ -1,6 +1,6 @@
 /* Caches only the hub's own files. Requests for the apps (/taiyari/, /sabaq/ …) are left to them. */
 "use strict";
-const CACHE = "hub-v1";
+const CACHE = "hub-v2";
 const OWN = ["/", "/index.html", "/hub.css", "/hub.js", "/apps.json", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(OWN)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())));

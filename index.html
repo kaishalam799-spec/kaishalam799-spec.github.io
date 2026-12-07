@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1b1f3b">
-<meta name="description" content="All my study apps in one place.">
+<meta name="description" content="Free study apps for your phone. No sign-in or GitHub account needed.">
 <title>My Apps</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -19,9 +19,20 @@
 <header>
   <p class="kicker" id="greet">Hello</p>
   <h1>My Apps</h1>
-  <p class="muted">Tap an app to open it. Inside an app, use ⋮ → Add to Home screen to install it.</p>
+  <p class="muted">Tap an app to open it, or tap <b>Install</b> to put it on your home screen.</p>
+  <p class="free">Free · no sign-in · no GitHub account · works offline</p>
+  <section id="inapp" class="note warn" hidden>
+    <b>Open this page in your browser to install apps.</b>
+    <span>Apps can't be installed from inside WhatsApp, Instagram, Telegram or Facebook.</span>
+    <a id="openChrome" class="chip primary" href="#">Open in Chrome</a>
+    <span class="small">If nothing happens: tap ⋮ (or …) at the top-right → Open in Chrome / Open in browser. On iPhone: Open in Safari.</span>
+  </section>
+  <div class="chips top">
+    <button id="hubInstall" class="chip primary" type="button" hidden>⬇ Install this page</button>
+    <button id="hubShare" class="chip" type="button">Share all apps with friends</button>
+  </div>
 </header>
 <main id="apps" class="grid" aria-live="polite"><p class="muted">Loading apps…</p></main>
-<footer class="muted"><span id="status"></span> · <a href="https://github.com/kaishalam799-spec">GitHub</a></footer>
+<footer class="muted"><span id="status"></span></footer>
 </body>
 </html>
